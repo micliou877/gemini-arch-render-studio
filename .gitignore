@@ -1,0 +1,7 @@
+outputs/
+.env
+.env.*
+.api-key*
+*.log
+.DS_Store
+Thumbs.db
