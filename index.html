@@ -742,6 +742,10 @@
       border-radius: 9px;
       font-size: 12.5px;
       max-width: min(420px, calc(100vw - 32px));
+      max-height: 45vh;
+      overflow-y: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       box-shadow: 0 10px 30px rgba(0,0,0,0.45);
       display: none;
       z-index: 50;
@@ -941,7 +945,8 @@
           <div class="field">
             <label for="sizeSelect">輸出解析度</label>
             <select id="sizeSelect">
-              <option value="1K">1K（快速草稿）</option>
+              <option value="0.5K">0.5K（省錢草稿）</option>
+              <option value="1K">1K（標準快速）</option>
               <option value="2K" selected>2K（推薦提案）</option>
               <option value="4K">4K（高解析）</option>
               <option value="default">模型預設</option>
@@ -1475,7 +1480,13 @@
       }
 
       if (!resp.ok) {
-        throw new Error(`Gemini API 錯誤 (${resp.status}): ${data?.error?.message || resp.statusText}`);
+        const rawMsg = data?.error?.message || resp.statusText;
+        if (resp.status === 429 && /limit:\s*0|free_tier/i.test(rawMsg)) {
+          throw new Error(
+            '此 API Key 目前是免費方案（Free Tier），Google 對 Gemini 生圖模型的免費額度為 0。\n請至 Google AI Studio（aistudio.google.com/apikey）為此專案綁定 Billing（按量計費，1K 約台幣 2 元/張）後即可正常算圖。'
+          );
+        }
+        throw new Error(`Gemini API 錯誤 (${resp.status}): ${rawMsg}`);
       }
 
       const candidates = data?.candidates || [];
