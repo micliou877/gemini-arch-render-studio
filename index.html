@@ -16,8 +16,10 @@
       --accent: #4f8cff;
       --accent-hover: #3b7bff;
       --accent-soft: rgba(79, 140, 255, 0.14);
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --green-soft: rgba(34, 197, 94, 0.14);
       --ok: #22c55e;
-      --warn: #f59e0b;
       --err: #ef4444;
       --radius: 10px;
     }
@@ -38,17 +40,20 @@
 
     /* Top bar */
     .topbar {
-      min-height: 56px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 16px;
-      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 20;
+    }
+
+    .topbar-main {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      gap: 10px;
     }
 
     .brand {
@@ -64,7 +69,7 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #4f8cff, #7c5cff);
+      background: linear-gradient(135deg, #22c55e, #4f8cff);
       display: grid;
       place-items: center;
       font-size: 15px;
@@ -76,19 +81,29 @@
     .mode-pill {
       font-size: 10.5px;
       font-weight: 600;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      color: #a5b4fc;
-      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      background: var(--green-soft);
     }
 
-    .topbar-controls {
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: nowrap;
     }
+
+    .api-drawer {
+      display: none;
+      padding: 10px 14px 12px;
+      border-top: 1px solid var(--border);
+      background: #12151c;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .api-drawer.open { display: flex; }
 
     .input-group {
       display: flex;
@@ -99,6 +114,7 @@
       padding: 0 8px;
       height: 36px;
       gap: 6px;
+      flex: 1 1 180px;
     }
 
     .input-group label {
@@ -116,15 +132,13 @@
       font-size: 12.5px;
       height: 100%;
       min-width: 0;
+      width: 100%;
     }
 
     .input-group select option {
       background: var(--panel);
       color: var(--text);
     }
-
-    .key-input { width: 175px; }
-    .model-select { width: 215px; }
 
     button {
       font-family: inherit;
@@ -138,9 +152,9 @@
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 12px;
-      height: 36px;
+      height: 34px;
       white-space: nowrap;
     }
     .btn-ghost:hover:not(:disabled) { border-color: var(--border-strong); background: #262c39; }
@@ -154,26 +168,48 @@
     }
     .btn-icon:hover { color: var(--text); }
 
-    .btn-primary {
-      background: var(--accent);
+    .btn-free {
+      background: linear-gradient(135deg, #16a34a, #2563eb);
       color: #fff;
-      font-weight: 600;
-      padding: 12px 16px;
+      font-weight: 700;
+      padding: 13px 16px;
       font-size: 14.5px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
     }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
-    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-free:hover { filter: brightness(1.08); }
+
+    .btn-primary {
+      background: var(--panel-2);
+      color: #cfe0ff;
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      padding: 10px 14px;
+      font-size: 13px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
     /* Layout */
     .workspace {
       display: grid;
-      grid-template-columns: 390px 1fr;
-      height: calc(100vh - 56px);
+      grid-template-columns: 400px 1fr;
+      height: calc(100vh - 55px);
       overflow: hidden;
     }
 
@@ -185,7 +221,7 @@
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
     .card {
@@ -199,7 +235,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       gap: 8px;
     }
 
@@ -235,7 +271,7 @@
       border: 1.5px dashed var(--border-strong);
       border-radius: 9px;
       background: rgba(15, 17, 21, 0.55);
-      min-height: 128px;
+      min-height: 114px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -248,7 +284,7 @@
       transition: border-color 0.15s, background 0.15s;
     }
 
-    .dropzone.small { min-height: 88px; }
+    .dropzone.small { min-height: 82px; }
     .dropzone:hover, .dropzone.dragover {
       border-color: var(--accent);
       background: var(--accent-soft);
@@ -256,13 +292,12 @@
 
     .dropzone img.preview-thumb {
       max-width: 100%;
-      max-height: 170px;
+      max-height: 160px;
       border-radius: 6px;
       display: block;
       object-fit: contain;
     }
-
-    .dropzone.small img.preview-thumb { max-height: 110px; }
+    .dropzone.small img.preview-thumb { max-height: 100px; }
 
     .dropzone-placeholder {
       display: flex;
@@ -272,7 +307,6 @@
       color: var(--muted);
       font-size: 12px;
     }
-
     .dropzone-placeholder strong { color: var(--text); font-size: 13px; }
 
     .img-meta {
@@ -294,7 +328,6 @@
       font-size: 11px;
       color: #cbd5e1;
     }
-
     .badge.ok { border-color: rgba(34, 197, 94, 0.4); color: #86efac; }
 
     /* Segmented control */
@@ -379,23 +412,13 @@
       flex-direction: column;
       gap: 2px;
     }
-
     .preset-btn:hover { border-color: var(--border-strong); }
-
     .preset-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
     }
-
-    .preset-btn .p-title {
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .preset-btn .p-sub {
-      font-size: 10.5px;
-      color: var(--muted);
-    }
+    .preset-btn .p-title { font-size: 12px; font-weight: 600; }
+    .preset-btn .p-sub { font-size: 10.5px; color: var(--muted); }
 
     /* Quick chips */
     .chips {
@@ -404,7 +427,6 @@
       gap: 6px;
       margin-top: 8px;
     }
-
     .chip {
       background: var(--bg);
       border: 1px solid var(--border);
@@ -451,7 +473,6 @@
       font-size: 12px;
       border-radius: 6px;
     }
-
     .view-tabs button.active {
       background: var(--panel-2);
       color: var(--text);
@@ -461,9 +482,20 @@
     .stage-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
+
+    .btn-upload-result {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 6px 10px;
+      font-size: 12px;
+      height: 34px;
+      font-weight: 600;
+    }
+    .btn-upload-result:hover { background: rgba(34, 197, 94, 0.24); }
 
     .stage-main {
       flex: 1;
@@ -473,24 +505,34 @@
       justify-content: center;
       padding: 16px;
       overflow: auto;
-      min-height: 300px;
-      background-image:
-        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      min-height: 290px;
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
       background-size: 18px 18px;
     }
 
-    .empty-stage {
-      text-align: center;
-      max-width: 440px;
-      color: var(--muted);
-      padding: 16px;
+    .guide-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      max-width: 500px;
+      width: 100%;
     }
-
-    .empty-stage h2 {
+    .guide-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
       color: var(--text);
-      font-size: 17px;
-      margin: 0 0 8px;
     }
+    .guide-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: #cbd5e1;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .guide-steps b { color: #fff; }
 
     /* Before/After Split Compare */
     .compare-box {
@@ -663,10 +705,11 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .refine-bar input {
-      flex: 1;
+      flex: 1 1 220px;
       height: 38px;
       background: var(--bg);
       border: 1px solid var(--border);
@@ -679,9 +722,21 @@
     }
     .refine-bar input:focus { border-color: var(--accent); }
 
+    .btn-refine-free {
+      height: 38px;
+      padding: 0 12px;
+      background: var(--green-soft);
+      color: #86efac;
+      font-weight: 600;
+      font-size: 12.5px;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      white-space: nowrap;
+    }
+    .btn-refine-free:hover { background: rgba(34, 197, 94, 0.25); }
+
     .btn-refine {
       height: 38px;
-      padding: 0 14px;
+      padding: 0 12px;
       background: #2b354a;
       color: #fff;
       font-weight: 600;
@@ -701,7 +756,7 @@
       align-items: center;
       gap: 10px;
       overflow-x: auto;
-      min-height: 74px;
+      min-height: 70px;
     }
 
     .history-item {
@@ -758,62 +813,93 @@
     .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 7px;
+      margin-top: 9px;
       font-size: 12px;
-      color: var(--muted);
+      color: #cbd5e1;
+      cursor: pointer;
     }
 
+    /* Modals */
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.68);
+      background: rgba(0,0,0,0.74);
       display: none;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      padding: 16px;
+      padding: 14px;
     }
     .modal-bg.show { display: flex; }
     .modal {
       background: var(--panel);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
-      max-width: 720px;
+      border-radius: 14px;
+      max-width: 620px;
       width: 100%;
       padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
-    .modal pre {
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .modal textarea.prompt-out {
+      width: 100%;
+      min-height: 190px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 12px;
-      max-height: 55vh;
-      overflow: auto;
-      white-space: pre-wrap;
-      font-size: 12px;
-      color: #d6deeb;
+      padding: 11px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+    .modal-steps {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin: 10px 0 12px;
+      font-size: 12.5px;
+      color: #d1fae5;
+      line-height: 1.6;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-link-gemini {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-weight: 700;
+      padding: 11px 12px;
+      font-size: 13.5px;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-link-gemini:hover { filter: brightness(1.08); }
+    .btn-copy-again {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      font-weight: 600;
+      padding: 11px 12px;
+      font-size: 13.5px;
     }
 
-    /* Mobile & Tablet Responsive */
     @media (max-width: 980px) {
-      .topbar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .topbar-controls {
-        flex-wrap: wrap;
-        gap: 6px;
-      }
-      .input-group {
-        flex: 1 1 160px;
-      }
-      .key-input, .model-select {
-        width: 100%;
-        flex: 1;
-      }
       .workspace {
         grid-template-columns: 1fr;
         height: auto;
@@ -827,47 +913,57 @@
       }
       .stage-wrap {
         height: auto;
-        min-height: 75vh;
+        min-height: 60vh;
         overflow: visible;
       }
       .stage-main {
-        min-height: 340px;
+        min-height: 290px;
         padding: 12px;
       }
       .compare-box img.base-img,
       .single-result img,
       .side-card img {
-        max-height: 62vh;
+        max-height: 60vh;
       }
       .side-by-side {
         grid-template-columns: 1fr;
       }
       .status-toast {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
+        left: 14px;
+        right: 14px;
+        bottom: 14px;
+      }
+      .modal-actions {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">G</div>
-      <div>Gemini 建築素模 Render</div>
-      <span class="mode-pill" id="modePill">偵測模式中</span>
+    <div class="topbar-main">
+      <div class="brand">
+        <div class="brand-badge">G</div>
+        <div>建築素模 Render</div>
+        <span class="mode-pill" id="modePill">免費模式就緒</span>
+      </div>
+
+      <div class="topbar-right">
+        <button id="toggleApiDrawerBtn" class="btn-ghost" title="進階：有付費 Gemini API Key 可在此設定">⚙ API 設定</button>
+      </div>
     </div>
 
-    <div class="topbar-controls">
-      <div class="input-group" title="僅儲存在此裝置瀏覽器 localStorage，絕不傳送到第三方伺服器">
+    <!-- Collapsible API Drawer (Optional for paid API users) -->
+    <div class="api-drawer" id="apiDrawer">
+      <div class="input-group" title="僅儲存在此裝置瀏覽器 localStorage，不會上傳">
         <label for="apiKey">Key</label>
-        <input id="apiKey" class="key-input" type="password" placeholder="貼上 Gemini API Key..." autocomplete="off" />
+        <input id="apiKey" type="password" placeholder="選填：已綁帳單的 Gemini API Key..." autocomplete="off" />
         <button id="toggleKeyBtn" class="btn-icon" title="顯示/隱藏 Key">👁</button>
       </div>
 
       <div class="input-group">
         <label for="modelSelect">模型</label>
-        <select id="modelSelect" class="model-select">
+        <select id="modelSelect">
           <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview (快/2K)</option>
           <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview (高精細 Pro)</option>
           <option value="gemini-2.5-flash-image">gemini-2.5-flash-image (穩定版)</option>
@@ -876,10 +972,10 @@
       </div>
 
       <div class="input-group" id="customModelWrap" style="display:none;">
-        <input id="customModelInput" type="text" placeholder="輸入模型 ID" style="width:160px;" />
+        <input id="customModelInput" type="text" placeholder="輸入模型 ID" />
       </div>
 
-      <button id="detectModelsBtn" class="btn-ghost" title="查詢此 API Key 可用的生圖模型">偵測模型</button>
+      <button id="detectModelsBtn" class="btn-ghost">偵測模型</button>
     </div>
   </header>
 
@@ -889,16 +985,15 @@
       <!-- 1. Base Clay Screenshot -->
       <section class="card">
         <div class="card-header">
-          <div class="card-title"><span class="step-num">1</span> 上傳素模截圖（鎖定架構來源）</div>
+          <div class="card-title"><span class="step-num">1</span> 素模截圖（自動偵測比例＆比對用）</div>
           <button id="clearBaseBtn" class="btn-icon" style="display:none;">清除</button>
         </div>
 
         <input id="baseFileInput" type="file" accept="image/*" hidden />
         <div id="baseDropzone" class="dropzone" tabindex="0">
           <div class="dropzone-placeholder" id="basePlaceholder">
-            <strong>點選相簿 / 上傳或拖曳素模截圖</strong>
-            <span>電腦版支援 <b>Ctrl + V</b> 直接貼上截圖</span>
-            <span>PNG / JPG / WebP</span>
+            <strong>點選相簿上傳素模截圖（免費模式可略過）</strong>
+            <span>上傳後會自動抓原圖比例，且算完可拉桿比對</span>
           </div>
           <img id="basePreview" class="preview-thumb" style="display:none;" alt="素模預覽" />
         </div>
@@ -912,8 +1007,8 @@
       <!-- 2. Geometry Lock & Output Ratio -->
       <section class="card">
         <div class="card-header">
-          <div class="card-title"><span class="step-num">2</span> 比例與幾何架構控制</div>
-          <span class="hint">防止 AI 跑版</span>
+          <div class="card-title"><span class="step-num">2</span> 比例與幾何架構鎖定</div>
+          <span class="hint">防止 AI 改結構</span>
         </div>
 
         <div class="seg" id="lockSeg">
@@ -929,7 +1024,7 @@
           <div class="field">
             <label for="aspectSelect">輸出長寬比</label>
             <select id="aspectSelect">
-              <option value="auto_match">自動匹配原圖比例（推薦）</option>
+              <option value="auto_match">維持原圖比例（推薦）</option>
               <option value="16:9">16:9 寬螢幕</option>
               <option value="3:2">3:2 攝影橫幅</option>
               <option value="4:3">4:3 標準橫幅</option>
@@ -943,7 +1038,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="sizeSelect">輸出解析度</label>
+            <label for="sizeSelect">API 解析度（選填）</label>
             <select id="sizeSelect">
               <option value="0.5K">0.5K（省錢草稿）</option>
               <option value="1K">1K（標準快速）</option>
@@ -954,7 +1049,7 @@
           </div>
         </div>
 
-        <label class="checkbox-row" id="autoSaveRow">
+        <label class="checkbox-row" id="autoSaveRow" style="display:none;">
           <input id="autoSaveCheck" type="checkbox" checked />
           自動存檔到本機 <code>outputs/</code> 資料夾
         </label>
@@ -1005,26 +1100,14 @@
           </button>
         </div>
 
-        <!-- Reference image -->
+        <!-- Reference image options -->
         <div style="margin-top:12px;">
-          <div class="card-header" style="margin-bottom:6px;">
-            <span class="hint" style="color:#d6deeb;font-weight:600;">插入風格/材質參考圖（選配）</span>
-            <div style="display:flex;gap:6px;">
-              <button id="pasteRefBtn" class="btn-icon" title="從剪貼簿貼上參考圖">貼上剪貼簿</button>
-              <button id="clearRefBtn" class="btn-icon" style="display:none;">移除</button>
-            </div>
-          </div>
+          <label class="checkbox-row" style="margin-top:0;margin-bottom:8px;font-weight:600;color:#d6deeb;">
+            <input id="hasRefCheck" type="checkbox" />
+            我會附第 2 張「風格／材質參考圖」（Prompt 自動防結構跑版）
+          </label>
 
-          <input id="refFileInput" type="file" accept="image/*" hidden />
-          <div id="refDropzone" class="dropzone small">
-            <div class="dropzone-placeholder" id="refPlaceholder">
-              <span>點擊或拖曳放入風格 / 材質參考圖</span>
-              <span style="font-size:11px;">僅借用光影、色調與材質，不會改變你的建築形狀</span>
-            </div>
-            <img id="refPreview" class="preview-thumb" style="display:none;" alt="參考圖預覽" />
-          </div>
-
-          <div id="refStrengthWrap" style="margin-top:8px; display:none;">
+          <div id="refStrengthWrap" style="margin-bottom:8px; display:none;">
             <div class="hint" style="margin-bottom:4px;">參考圖影響強度</div>
             <div class="seg" id="refSeg">
               <button type="button" data-ref="subtle">柔和借鑑</button>
@@ -1032,10 +1115,22 @@
               <button type="button" data-ref="strong">高度還原</button>
             </div>
           </div>
+
+          <input id="refFileInput" type="file" accept="image/*" hidden />
+          <div id="refDropzone" class="dropzone small">
+            <div class="dropzone-placeholder" id="refPlaceholder">
+              <span>（選填）點此預覽參考圖（API 模式用）</span>
+              <span style="font-size:11px;">用免費 Gemini App 時，只要勾上面並直接在 Gemini 附圖即可</span>
+            </div>
+            <img id="refPreview" class="preview-thumb" style="display:none;" alt="參考圖預覽" />
+          </div>
+          <div style="text-align:right;margin-top:4px;">
+            <button id="clearRefBtn" class="btn-icon" style="display:none;">移除參考圖</button>
+          </div>
         </div>
 
         <!-- Custom prompt -->
-        <div style="margin-top:12px;">
+        <div style="margin-top:8px;">
           <label for="customPrompt" style="display:block;font-size:12px;color:#d6deeb;font-weight:600;margin-bottom:5px;">
             輸入風格 / 材質 / 光影補充（中英文皆可）
           </label>
@@ -1054,10 +1149,16 @@
         </div>
       </section>
 
-      <button id="renderBtn" class="btn-primary">
-        <span>開始 Render</span>
-        <span style="font-size:11.5px;opacity:0.85;">(Ctrl + Enter)</span>
-      </button>
+      <!-- Dual Action Buttons -->
+      <div class="action-stack">
+        <button id="freeGeminiBtn" class="btn-free" type="button">
+          <span>📋 免費算圖：複製鎖定 Prompt → 去 Gemini App</span>
+        </button>
+
+        <button id="renderBtn" class="btn-primary" type="button">
+          <span>⚡ API 直接算圖（需綁定付費 Key）</span>
+        </button>
+      </div>
     </aside>
 
     <!-- Right Preview & Compare Stage -->
@@ -1070,20 +1171,24 @@
         </div>
 
         <div class="stage-actions">
-          <span id="stageInfo" class="hint"></span>
+          <input id="manualResultInput" type="file" accept="image/*" hidden />
+          <button id="uploadResultBtn" class="btn-upload-result" type="button" title="把 Gemini App 算好的圖傳回來跟原素模拉桿對比">
+            📥 匯入 Gemini 成品比對
+          </button>
           <button id="showPromptBtn" class="btn-ghost" disabled>Prompt</button>
-          <button id="downloadBtn" class="btn-ghost" disabled>下載圖片</button>
+          <button id="downloadBtn" class="btn-ghost" disabled>下載</button>
         </div>
       </div>
 
       <div class="stage-main" id="stageMain">
-        <div class="empty-stage" id="emptyStage">
-          <h2>上傳素模截圖即可開始 Render</h2>
-          <p>
-            1. 上方輸入你的 Gemini API Key（只保存在本機瀏覽器）<br />
-            2. 上傳素模截圖，選預設風格、插入參考圖或輸入文字<br />
-            3. 點「開始 Render」，用拉桿直接比對建築架構是否 100% 對齊
-          </p>
+        <div class="guide-card" id="emptyStage">
+          <h2>免綁卡！免費 Gemini 建築 Render 用法</h2>
+          <ol class="guide-steps">
+            <li>在左側（或上方）選好<b>幾何鎖定強度</b>、<b>預設風格</b>與<b>材質文字</b>（若要附風格參考圖，把勾勾打上）。</li>
+            <li>點綠色按鈕 <b>「📋 免費算圖：複製鎖定 Prompt → 去 Gemini App」</b>。</li>
+            <li>在打開的免費 Gemini 畫面中，按 <b>+</b> 上傳你的素模截圖（＋選配第 2 張參考圖），貼上文字送出即可免費出圖！</li>
+            <li>覺得不錯存下圖片後，可點右上角 <b>「📥 匯入 Gemini 成品比對」</b>，直接拉動滑桿檢查結構比例有沒有跑版！</li>
+          </ol>
         </div>
 
         <!-- Compare Mode -->
@@ -1118,7 +1223,7 @@
 
         <div class="loading-mask" id="loadingMask">
           <div class="spinner"></div>
-          <div id="loadingText" style="font-weight:600;">正在使用 Gemini 算圖中...</div>
+          <div id="loadingText" style="font-weight:600;">正在使用 Gemini API 算圖中...</div>
           <div class="hint" id="loadingSub">鎖定原圖結構比例與透視，通常需 8～25 秒</div>
         </div>
       </div>
@@ -1128,29 +1233,57 @@
         <input
           id="refineInput"
           type="text"
-          placeholder="局部微調指令（例：天空改黃昏、玻璃調更透明、騎樓加植栽，其餘不動）..."
-          disabled
+          placeholder="想局部修改？（例：天空改黃昏、玻璃調更透明、騎樓加植栽，建築本體不動）..."
         />
-        <button id="refineBtn" class="btn-refine" disabled>局部微調</button>
+        <button id="copyRefineBtn" class="btn-refine-free" type="button">📋 複製微調 Prompt</button>
+        <button id="refineBtn" class="btn-refine" type="button" disabled>API 微調</button>
       </div>
 
       <!-- History Filmstrip -->
       <div class="history-bar" id="historyBar">
-        <span class="hint">本次算圖歷史紀錄會顯示於此</span>
+        <span class="hint" id="stageInfo">匯入或算出的成果版本會顯示於此</span>
       </div>
     </section>
   </main>
 
   <div class="status-toast" id="toast"></div>
 
+  <!-- Free Gemini Prompt Copy & Launch Modal -->
+  <div class="modal-bg" id="freeModal">
+    <div class="modal">
+      <div class="modal-header">
+        <strong id="freeModalTitle">✅ 已複製建築鎖定 Prompt！</strong>
+        <button id="closeFreeModal" class="btn-ghost">關閉</button>
+      </div>
+      <div class="modal-steps" id="freeModalSteps">
+        <b>接下來只要 3 步（完全免費、免 API Key）：</b><br />
+        1. 點下方藍色按鈕開啟 <b>Gemini</b><br />
+        2. 按 <b>+</b> 上傳你的<b>第 1 張素模截圖</b><span id="stepRefTip"></span><br />
+        3. 在輸入框<b>貼上</b>剛複製好的指令並送出！（若有選「建立圖像 / Imagen」工具也可打開）
+      </div>
+      <textarea id="freePromptArea" class="prompt-out" readonly></textarea>
+      <div class="modal-actions" style="margin-top:10px;">
+        <a
+          class="btn-link-gemini"
+          href="https://gemini.google.com/app"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🚀 開啟免費 Gemini App
+        </a>
+        <button id="copyAgainBtn" class="btn-copy-again" type="button">📋 再複製一次 Prompt</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Prompt Inspection Modal -->
   <div class="modal-bg" id="promptModal">
     <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong>本次送給 Gemini 的完整結構鎖定 Prompt</strong>
+      <div class="modal-header">
+        <strong>本次使用的完整結構鎖定 Prompt</strong>
         <button id="closePromptModal" class="btn-ghost">關閉</button>
       </div>
-      <pre id="promptModalText"></pre>
+      <textarea id="promptModalText" class="prompt-out" readonly></textarea>
     </div>
   </div>
 
@@ -1225,7 +1358,7 @@
       useLocalProxy: false,
       baseImage: null,
       baseDims: null,
-      matchedRatio: '16:9',
+      matchedRatio: null,
       refImage: null,
       styleKey: 'taiwan_street_real',
       geometryLock: 'strict',
@@ -1238,7 +1371,6 @@
 
     const $ = (id) => document.getElementById(id);
 
-    // Detect local Node server vs static hosting (GitHub Pages / mobile)
     async function detectRunMode() {
       const isLocalHost = ['127.0.0.1', 'localhost'].includes(location.hostname);
       if (isLocalHost) {
@@ -1246,17 +1378,22 @@
           const r = await fetch('/api/health', { cache: 'no-store' });
           if (r.ok) {
             state.useLocalProxy = true;
-            $('modePill').textContent = '本機代理模式';
+            $('modePill').textContent = '本機＋免費模式';
             $('autoSaveRow').style.display = 'flex';
             return;
           }
         } catch (_) {}
       }
       state.useLocalProxy = false;
-      $('modePill').textContent = '雲端直連模式';
+      $('modePill').textContent = '免費模式就緒';
       $('autoSaveRow').style.display = 'none';
     }
     detectRunMode();
+
+    // Collapsible API drawer
+    $('toggleApiDrawerBtn').addEventListener('click', () => {
+      $('apiDrawer').classList.toggle('open');
+    });
 
     // Load saved preferences from localStorage
     const savedKey = localStorage.getItem('gemini_render_api_key');
@@ -1285,9 +1422,7 @@
     $('modelSelect').addEventListener('change', () => {
       const v = $('modelSelect').value;
       $('customModelWrap').style.display = v === '__custom__' ? 'flex' : 'none';
-      if (v !== '__custom__') {
-        localStorage.setItem('gemini_render_model', v);
-      }
+      if (v !== '__custom__') localStorage.setItem('gemini_render_model', v);
     });
 
     $('customModelInput').addEventListener('input', () => {
@@ -1306,6 +1441,30 @@
       el.className = `status-toast show ${type === 'error' ? 'error' : type === 'ok' ? 'ok' : ''}`;
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), type === 'error' ? 7500 : 4200);
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      // Mobile / Safari fallback
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
     }
 
     function findClosestRatio(w, h) {
@@ -1337,81 +1496,218 @@
       geometryLock,
       isFollowUp,
       editInstruction,
-      sourceDimensions
+      sourceDimensions,
+      aspectRatioLabel,
+      forGeminiApp = false
     }) {
       const preset = STYLE_PRESETS[styleKey] || STYLE_PRESETS.custom_only;
       const lockInstructions = {
         strict:
-          'STRICT PIXEL-ALIGNED GEOMETRY LOCK: Preserve 100% of the exact camera angle, perspective vanishing points, lens focal length, composition, framing, building silhouette, floor count, wall edges, window/door openings, columns, railings, roof lines, and proportions from Image 1. Do NOT add, remove, resize, shift, or distort any architectural volume or structural boundary. Only replace raw clay/untextured surfaces with realistic materials, lighting, reflections, and subtle context consistent with the original geometry.',
+          'STRICT PIXEL-ALIGNED GEOMETRY LOCK（嚴格鎖定建築幾何與比例）: Preserve 100% of the exact camera angle, perspective vanishing points, lens focal length, composition, framing, building silhouette, floor count, wall edges, window/door openings, columns, railings, roof lines, and proportions from Image 1. Do NOT add, remove, resize, shift, or distort any architectural volume or structural boundary. Only replace raw clay/untextured surfaces with realistic materials, lighting, reflections, and subtle context.',
         balanced:
-          'HIGH GEOMETRY FIDELITY: Faithfully maintain the exact camera perspective, composition, framing, proportions, massing, floor heights, and opening placements from Image 1. Keep all primary architectural structure untouched while naturally enhancing fine architectural detailing (window mullions, material joints, realistic glass transparency/reflection, subtle surrounding sky, pavement, and understated vegetation).',
+          'HIGH GEOMETRY FIDELITY（高結構忠實度）: Faithfully maintain the exact camera perspective, composition, framing, proportions, massing, floor heights, and opening placements from Image 1. Keep all primary architectural structure untouched while naturally enhancing fine architectural detailing (window mullions, material joints, realistic glass reflections, subtle sky, pavement, and understated greenery).',
         creative:
-          'GUIDED ARCHITECTURAL RENDERING: Keep the main architectural massing, camera angle, perspective, and overall proportions from Image 1 intact, while freely enriching surrounding environment, landscaping, lighting atmosphere, facade depth, and realistic architectural details.'
+          'GUIDED ARCHITECTURAL RENDERING（引導式建築渲染）: Keep the main architectural massing, camera angle, perspective, and overall proportions from Image 1 intact, while freely enriching surrounding environment, landscaping, lighting atmosphere, and facade details.'
       };
       const lockText = lockInstructions[geometryLock] || lockInstructions.strict;
       const sections = [];
 
       if (isFollowUp) {
-        sections.push(
-          'You are a senior architectural visualization artist refining an existing architectural render.',
-          'IMAGE ROLES:',
-          '- Image 1 is the ORIGINAL 3D massing/clay model screenshot (the authoritative reference for exact geometry, perspective, proportions, and camera framing).',
-          '- Image 2 is the CURRENT rendered version that needs targeted refinement.'
-        );
-        if (hasRefImage) {
+        if (forGeminiApp) {
           sections.push(
-            '- Image 3 is a STYLE/MATERIAL REFERENCE image only (use its color palette, lighting mood, and material texture cues; NEVER copy its building shape or layout).'
+            '請直接根據上一張渲染圖進行「局部微調並重新生成一張圖片」，同時嚴格對齊最初的建築素模幾何架構與透視比例：',
+            `修改要求：${editInstruction.trim()}`,
+            'CRITICAL RULE: 只套用上述修改，其餘建築量體、相機視角、樓層比例、門窗位置與構圖完全保持不變。請直接輸出一張乾淨的渲染圖，不要加文字、邊框或浮水印。'
+          );
+        } else {
+          sections.push(
+            'You are a senior architectural visualization artist refining an existing architectural render.',
+            'IMAGE ROLES:',
+            '- Image 1 is the ORIGINAL 3D massing/clay model screenshot (the authoritative reference for exact geometry, perspective, proportions, and camera framing).',
+            '- Image 2 is the CURRENT rendered version that needs targeted refinement.'
+          );
+          if (hasRefImage) {
+            sections.push(
+              '- Image 3 is a STYLE/MATERIAL REFERENCE image only (use its color palette, lighting mood, and material texture cues; NEVER copy its building shape or layout).'
+            );
+          }
+          sections.push(
+            lockText,
+            `USER REFINEMENT REQUEST: ${editInstruction.trim()}`,
+            'Apply ONLY the requested modifications cleanly while keeping the rest of Image 2 and the exact structural geometry of Image 1 consistent. Output a single clean rendered image with no text overlays, borders, or watermarks.'
           );
         }
+        return sections.join('\n\n');
+      }
+
+      if (forGeminiApp) {
         sections.push(
-          lockText,
-          `USER REFINEMENT REQUEST: ${editInstruction.trim()}`,
-          'Apply ONLY the requested modifications cleanly while keeping the rest of Image 2 and the exact structural geometry of Image 1 consistent. Output a single clean rendered image with no text overlays, borders, or watermarks.'
+          '請將我上傳的第 1 張「3D 建築素模截圖」直接渲染生成一張高品質成品圖（Generate an image）。'
         );
       } else {
         sections.push(
-          'You are a senior architectural visualization artist converting a raw 3D clay/massing model screenshot into a finished architectural rendering.',
-          'IMAGE ROLES:',
-          '- Image 1 is the SOURCE 3D MODEL SCREENSHOT. It defines the exact architecture, perspective, camera position, framing, and proportions.'
-        );
-
-        if (hasRefImage) {
-          const refStrengthText =
-            refInfluence === 'strong'
-              ? 'Closely match the lighting mood, sky tone, color grading, material palette, and rendering style of Image 2.'
-              : refInfluence === 'subtle'
-              ? 'Take subtle inspiration from the color palette and lighting mood of Image 2.'
-              : 'Transfer the architectural style, material textures, lighting atmosphere, and color palette from Image 2 onto the geometry of Image 1.';
-          sections.push(
-            `- Image 2 is the STYLE & MATERIAL REFERENCE IMAGE ONLY. ${refStrengthText} CRITICAL RULE: NEVER copy the building geometry, floor plan, camera angle, or silhouette from Image 2—only apply its visual style, materials, and lighting to Image 1's architecture.`
-          );
-        }
-
-        sections.push(lockText);
-
-        if (sourceDimensions && sourceDimensions.width && sourceDimensions.height) {
-          sections.push(
-            `Maintain the exact framing and aspect proportions of Image 1 (${sourceDimensions.width}x${sourceDimensions.height}) without cropping out the building or zooming in/out.`
-          );
-        }
-
-        if (preset.prompt) {
-          sections.push(`BASE RENDERING STYLE (${preset.name}): ${preset.prompt}`);
-        }
-        if (customPrompt && customPrompt.trim()) {
-          sections.push(`ADDITIONAL USER STYLE / MATERIAL / SCENE INSTRUCTIONS: ${customPrompt.trim()}`);
-        }
-        if (!preset.prompt && (!customPrompt || !customPrompt.trim()) && !hasRefImage) {
-          sections.push(
-            'Render this 3D model into a clean, realistic architectural daylight photograph with natural materials and balanced lighting.'
-          );
-        }
-        sections.push(
-          'OUTPUT REQUIREMENT: Return a single clean full-bleed architectural rendering matching Image 1 framing. No UI overlays, no text labels, no split-screen, no borders, no watermarks.'
+          'You are a senior architectural visualization artist converting a raw 3D clay/massing model screenshot into a finished architectural rendering.'
         );
       }
+
+      if (hasRefImage) {
+        const refStrengthText =
+          refInfluence === 'strong'
+            ? '高度還原第 2 張圖的光影氛圍、色調、天空與材質質感。'
+            : refInfluence === 'subtle'
+            ? '柔和借鑑第 2 張圖的色調與光影氛圍。'
+            : '將第 2 張圖的材質質感、光影氛圍與色調風格自然套用到第 1 張建築上。';
+        sections.push(
+          `IMAGE ROLES（圖片角色分工）:\n- Image 1（第 1 張素模圖）：100% 鎖定這張圖的建築結構、透視角度、相機位置與構圖比例。\n- Image 2（第 2 張風格參考圖）：僅供風格與材質參考，${refStrengthText} CRITICAL RULE: 絕對不要複製第 2 張圖的建築形狀、樓層或構圖！`
+        );
+      } else {
+        sections.push(
+          'IMAGE ROLE: Image 1 is the SOURCE 3D MODEL SCREENSHOT defining the exact architecture, perspective, camera position, framing, and proportions.'
+        );
+      }
+
+      sections.push(lockText);
+
+      if (sourceDimensions && sourceDimensions.width && sourceDimensions.height) {
+        sections.push(
+          `ASPECT & FRAMING: Keep the exact same framing and aspect ratio as Image 1 (${sourceDimensions.width}x${sourceDimensions.height}${
+            aspectRatioLabel ? `, approx ${aspectRatioLabel}` : ''
+          }) without cropping or zooming.`
+        );
+      } else if (aspectRatioLabel) {
+        sections.push(`ASPECT RATIO: Keep the exact aspect ratio (${aspectRatioLabel}) and framing of Image 1 without cropping.`);
+      } else {
+        sections.push('ASPECT & FRAMING: Keep the exact same aspect ratio and framing as Image 1 without cropping or zooming.');
+      }
+
+      if (preset.prompt) {
+        sections.push(`RENDERING STYLE（${preset.name}）: ${preset.prompt}`);
+      }
+      if (customPrompt && customPrompt.trim()) {
+        sections.push(`CUSTOM MATERIAL / LIGHTING / SCENE（使用者指定細節）: ${customPrompt.trim()}`);
+      }
+      if (!preset.prompt && (!customPrompt || !customPrompt.trim()) && !hasRefImage) {
+        sections.push('Render this 3D model into a clean, realistic architectural daylight photograph with natural materials and balanced lighting.');
+      }
+
+      sections.push(
+        'OUTPUT REQUIREMENT: Generate a single clean full-bleed architectural rendering matching Image 1 framing. No UI overlays, no text labels, no split-screen, no borders, no watermarks.'
+      );
+
       return sections.join('\n\n');
     }
+
+    // Free Gemini App workflow button
+    $('freeGeminiBtn').addEventListener('click', async () => {
+      const aspectSelection = $('aspectSelect').value;
+      const aspectRatioLabel =
+        aspectSelection === 'auto_match' ? state.matchedRatio : aspectSelection;
+      const hasRef = $('hasRefCheck').checked || Boolean(state.refImage);
+
+      const promptText = buildRenderPrompt({
+        styleKey: state.styleKey,
+        customPrompt: $('customPrompt').value.trim(),
+        hasRefImage: hasRef,
+        refInfluence: state.refInfluence,
+        geometryLock: state.geometryLock,
+        isFollowUp: false,
+        editInstruction: '',
+        sourceDimensions: state.baseDims,
+        aspectRatioLabel,
+        forGeminiApp: true
+      });
+
+      const copied = await copyTextSafe(promptText);
+      $('freeModalTitle').textContent = copied
+        ? '✅ 已複製建築鎖定 Prompt！'
+        : '📋 請點下方按鈕複製 Prompt';
+      $('stepRefTip').innerHTML = hasRef
+        ? ' 與 <b>第 2 張風格參考圖</b>'
+        : '';
+      $('freePromptArea').value = promptText;
+      $('freeModal').classList.add('show');
+    });
+
+    $('copyAgainBtn').addEventListener('click', async () => {
+      const ok = await copyTextSafe($('freePromptArea').value);
+      showToast(ok ? '已複製到剪貼簿！現在去 Gemini 貼上即可' : '請長按文字框全選複製', ok ? 'ok' : 'info');
+    });
+
+    $('closeFreeModal').addEventListener('click', () => $('freeModal').classList.remove('show'));
+    $('freeModal').addEventListener('click', (e) => {
+      if (e.target === $('freeModal')) $('freeModal').classList.remove('show');
+    });
+
+    // Free follow-up refinement prompt copy
+    $('copyRefineBtn').addEventListener('click', async () => {
+      const editInstruction = $('refineInput').value.trim();
+      if (!editInstruction) {
+        showToast('請先在輸入框打上想修改的地方（例：天空改黃昏、玻璃變透明）', 'error');
+        $('refineInput').focus();
+        return;
+      }
+      const promptText = buildRenderPrompt({
+        styleKey: state.styleKey,
+        customPrompt: '',
+        hasRefImage: false,
+        refInfluence: state.refInfluence,
+        geometryLock: state.geometryLock,
+        isFollowUp: true,
+        editInstruction,
+        forGeminiApp: true
+      });
+      const copied = await copyTextSafe(promptText);
+      $('freeModalTitle').textContent = copied
+        ? '✅ 已複製「局部微調 Prompt」！'
+        : '📋 局部微調 Prompt';
+      $('stepRefTip').textContent = '（直接貼在原本的 Gemini 對話中送出即可，不用重傳圖）';
+      $('freePromptArea').value = promptText;
+      $('freeModal').classList.add('show');
+    });
+
+    // Upload Gemini App result back for Before/After comparison!
+    $('uploadResultBtn').addEventListener('click', () => $('manualResultInput').click());
+    $('manualResultInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const info = await resizeImageFile(file, 2400);
+        const now = new Date();
+        const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(
+          now.getMinutes()
+        ).padStart(2, '0')}`;
+        state.history.push({
+          baseImage: state.baseImage || info.dataUrl,
+          hasDistinctBase: Boolean(state.baseImage),
+          baseDims: state.baseDims || { width: info.origWidth, height: info.origHeight },
+          imageDataUrl: info.dataUrl,
+          usedPrompt: $('freePromptArea').value || '（由外部 Gemini App 匯入比對）',
+          model: 'Gemini App (免費)',
+          savedFile: null,
+          styleLabel: '匯入成品',
+          isFollowUp: false,
+          time: timeStr
+        });
+        state.activeIdx = state.history.length - 1;
+        if (!state.baseImage) {
+          state.viewMode = 'result';
+          $('viewTabs')
+            .querySelectorAll('button')
+            .forEach((b) => b.classList.toggle('active', b.dataset.view === 'result'));
+        }
+        renderHistory();
+        renderStage();
+        showToast(
+          state.baseImage
+            ? '已匯入成品！現在可拉動中間滑桿比對素模結構'
+            : '已匯入成品！若要拉桿對比，請在左側「1. 素模截圖」補上傳原圖',
+          'ok'
+        );
+      } catch (err) {
+        showToast(err.message, 'error');
+      }
+    });
 
     async function callGeminiDirect(payload) {
       const baseImg = parseDataUrl(payload.baseImage);
@@ -1427,7 +1723,9 @@
         geometryLock: payload.geometryLock,
         isFollowUp,
         editInstruction: payload.editInstruction || '',
-        sourceDimensions: payload.sourceDimensions
+        sourceDimensions: payload.sourceDimensions,
+        aspectRatioLabel: payload.aspectRatio !== 'auto_model' ? payload.aspectRatio : null,
+        forGeminiApp: false
       });
 
       const parts = [{ text: promptText }];
@@ -1483,7 +1781,7 @@
         const rawMsg = data?.error?.message || resp.statusText;
         if (resp.status === 429 && /limit:\s*0|free_tier/i.test(rawMsg)) {
           throw new Error(
-            '此 API Key 目前是免費方案（Free Tier），Google 對 Gemini 生圖模型的免費額度為 0。\n請至 Google AI Studio（aistudio.google.com/apikey）為此專案綁定 Billing（按量計費，1K 約台幣 2 元/張）後即可正常算圖。'
+            '此 API Key 為免費方案（Google API 生圖免費額度為 0）。\n建議直接點上方綠色按鈕「免費算圖：複製鎖定 Prompt → 去 Gemini App」，完全免費免綁卡！'
           );
         }
         throw new Error(`Gemini API 錯誤 (${resp.status}): ${rawMsg}`);
@@ -1583,7 +1881,17 @@
         $('clearBaseBtn').style.display = 'inline-block';
         $('baseMeta').style.display = 'flex';
         $('baseDimText').textContent = `${info.origWidth} × ${info.origHeight}px`;
-        $('baseRatioBadge').textContent = `原圖比例匹配 ${state.matchedRatio}`;
+        $('baseRatioBadge').textContent = `原圖比例 ${state.matchedRatio}`;
+
+        // Update imported result item if user uploaded base image later
+        if (state.activeIdx >= 0 && state.history[state.activeIdx] && !state.history[state.activeIdx].hasDistinctBase) {
+          state.history[state.activeIdx].baseImage = info.dataUrl;
+          state.history[state.activeIdx].hasDistinctBase = true;
+          state.viewMode = 'compare';
+          $('viewTabs')
+            .querySelectorAll('button')
+            .forEach((b) => b.classList.toggle('active', b.dataset.view === 'compare'));
+        }
 
         renderStage();
       } catch (err) {
@@ -1603,6 +1911,7 @@
         $('refPreview').style.display = 'block';
         $('refPlaceholder').style.display = 'none';
         $('clearRefBtn').style.display = 'inline-block';
+        $('hasRefCheck').checked = true;
         $('refStrengthWrap').style.display = 'block';
       } catch (err) {
         showToast(err.message, 'error');
@@ -1634,6 +1943,7 @@
     $('clearBaseBtn').addEventListener('click', () => {
       state.baseImage = null;
       state.baseDims = null;
+      state.matchedRatio = null;
       $('basePreview').style.display = 'none';
       $('basePlaceholder').style.display = 'flex';
       $('clearBaseBtn').style.display = 'none';
@@ -1641,11 +1951,16 @@
       renderStage();
     });
 
+    $('hasRefCheck').addEventListener('change', () => {
+      $('refStrengthWrap').style.display = $('hasRefCheck').checked ? 'block' : 'none';
+    });
+
     $('clearRefBtn').addEventListener('click', () => {
       state.refImage = null;
       $('refPreview').style.display = 'none';
       $('refPlaceholder').style.display = 'flex';
       $('clearRefBtn').style.display = 'none';
+      $('hasRefCheck').checked = false;
       $('refStrengthWrap').style.display = 'none';
     });
 
@@ -1662,28 +1977,6 @@
             break;
           }
         }
-      }
-    });
-
-    $('pasteRefBtn').addEventListener('click', async () => {
-      try {
-        if (!navigator.clipboard?.read) {
-          showToast('瀏覽器不支援按鈕讀取剪貼簿，請直接點擊上傳參考圖', 'error');
-          return;
-        }
-        const items = await navigator.clipboard.read();
-        for (const item of items) {
-          const imgType = item.types.find((t) => t.startsWith('image/'));
-          if (imgType) {
-            const blob = await item.getType(imgType);
-            await setRefImageFile(new File([blob], 'ref.png', { type: imgType }));
-            showToast('已貼上風格參考圖', 'ok');
-            return;
-          }
-        }
-        showToast('剪貼簿裡目前沒有圖片', 'error');
-      } catch (err) {
-        showToast('無法讀取剪貼簿（請允許權限或直接點選上傳）', 'error');
       }
     });
 
@@ -1715,7 +2008,6 @@
       const ta = $('customPrompt');
       const cur = ta.value.trim();
       ta.value = cur ? `${cur}，${btn.dataset.text}` : btn.dataset.text;
-      ta.focus();
     });
 
     $('viewTabs').addEventListener('click', (e) => {
@@ -1744,26 +2036,20 @@
 
       $('showPromptBtn').disabled = !hasResult;
       $('downloadBtn').disabled = !hasResult;
-      $('refineInput').disabled = !hasResult || state.busy;
       $('refineBtn').disabled = !hasResult || state.busy;
 
       if (!hasResult) {
         if (state.baseImage) {
           $('singleBox').style.display = 'block';
           $('singleResultImg').src = state.baseImage;
-          $('stageInfo').textContent = '已載入素模原圖';
         } else {
           $('emptyStage').style.display = 'block';
-          $('stageInfo').textContent = '';
         }
         return;
       }
 
       const baseSrc = current.baseImage;
       const resSrc = current.imageDataUrl;
-      $('stageInfo').textContent = `${current.styleLabel} · ${current.model}${
-        current.savedFile ? ` · 已存檔` : ''
-      }`;
 
       if (state.viewMode === 'compare') {
         $('compareBox').style.display = 'inline-block';
@@ -1787,7 +2073,7 @@
     function renderHistory() {
       const bar = $('historyBar');
       if (state.history.length === 0) {
-        bar.innerHTML = '<span class="hint">本次算圖歷史紀錄會顯示於此</span>';
+        bar.innerHTML = '<span class="hint">匯入或算出的成果版本會顯示於此</span>';
         return;
       }
       bar.innerHTML = '';
@@ -1810,11 +2096,10 @@
       });
     }
 
-    function setBusy(isBusy, titleText = '正在使用 Gemini 算圖中...') {
+    function setBusy(isBusy, titleText = '正在使用 Gemini API 算圖中...') {
       state.busy = isBusy;
       $('renderBtn').disabled = isBusy;
       $('refineBtn').disabled = isBusy || state.activeIdx < 0;
-      $('refineInput').disabled = isBusy || state.activeIdx < 0;
       $('loadingText').textContent = titleText;
       $('loadingMask').classList.toggle('show', isBusy);
     }
@@ -1822,7 +2107,8 @@
     async function runRender({ isFollowUp = false } = {}) {
       const apiKey = $('apiKey').value.trim();
       if (!apiKey) {
-        showToast('請先在上方輸入你的 Gemini API Key', 'error');
+        $('apiDrawer').classList.add('open');
+        showToast('API 直接算圖需先填付費 Key；若想免費使用，請點綠色「免費算圖」按鈕！', 'error');
         $('apiKey').focus();
         return;
       }
@@ -1845,7 +2131,8 @@
       }
 
       const aspectSelection = $('aspectSelect').value;
-      const aspectRatio = aspectSelection === 'auto_match' ? state.matchedRatio : aspectSelection;
+      const aspectRatio =
+        aspectSelection === 'auto_match' ? state.matchedRatio || '16:9' : aspectSelection;
       const currentItem = state.activeIdx >= 0 ? state.history[state.activeIdx] : null;
 
       if (window.innerWidth <= 980) {
@@ -1897,6 +2184,7 @@
 
         state.history.push({
           baseImage: reqPayload.baseImage,
+          hasDistinctBase: true,
           baseDims: isFollowUp && currentItem ? currentItem.baseDims : state.baseDims,
           imageDataUrl: data.imageDataUrl,
           usedPrompt: data.usedPrompt,
@@ -1912,7 +2200,7 @@
         renderHistory();
         renderStage();
         showToast(
-          data.savedFile ? `算圖完成！已自動存檔：outputs/${data.savedFile}` : '算圖完成！可拉動滑桿比對或點擊下載',
+          data.savedFile ? `算圖完成！已自動存檔：outputs/${data.savedFile}` : '算圖完成！',
           'ok'
         );
       } catch (err) {
@@ -1925,21 +2213,6 @@
     $('renderBtn').addEventListener('click', () => runRender({ isFollowUp: false }));
     $('refineBtn').addEventListener('click', () => runRender({ isFollowUp: true }));
 
-    $('refineInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        runRender({ isFollowUp: true });
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !state.busy) {
-        e.preventDefault();
-        runRender({ isFollowUp: false });
-      }
-    });
-
-    // Detect available image models (supports both local proxy & direct browser call)
     $('detectModelsBtn').addEventListener('click', async () => {
       const apiKey = $('apiKey').value.trim();
       if (!apiKey) {
@@ -2001,7 +2274,7 @@
           localStorage.setItem('gemini_render_model', sel.value);
           showToast(`偵測到 ${imageModels.length} 個支援生圖的模型，已更新選單！`, 'ok');
         } else {
-          showToast('連線成功，但未篩出 image 關鍵字模型，請使用預設清單測試。', 'info');
+          showToast('連線成功，但未篩出 image 關鍵字模型。', 'info');
         }
       } catch (err) {
         showToast(err.message, 'error');
@@ -2014,7 +2287,7 @@
     $('showPromptBtn').addEventListener('click', () => {
       const cur = state.history[state.activeIdx];
       if (!cur) return;
-      $('promptModalText').textContent = cur.usedPrompt;
+      $('promptModalText').value = cur.usedPrompt;
       $('promptModal').classList.add('show');
     });
     $('closePromptModal').addEventListener('click', () => $('promptModal').classList.remove('show'));
