@@ -51,6 +51,51 @@ const STYLE_PRESETS = {
     prompt:
       'Photorealistic interior architectural photography in modern Nordic / Wabi-Sabi style. Soft natural daylight streaming through windows, warm oak wood flooring, matte limewash plaster walls, natural linen and stone textures, realistic indirect cove lighting, calm refined atmosphere, editorial interior magazine photography.'
   },
+  commercial_aerial: {
+    name: '現代商辦 / 街景',
+    prompt:
+      'Photorealistic contemporary commercial architecture photography. Sleek curtain wall glass with realistic sky reflections, dark anodized aluminum cladding, clean granite plaza paving, tasteful urban landscaping, crisp natural daylight, architectural magazine quality.'
+  },
+  int_modern_luxury: {
+    name: '現代簡約 / 輕奢室內',
+    prompt:
+      'Photorealistic modern luxury residential interior photography. Refined gray-veined marble feature wall, warm dark walnut wood veneer cabinetry, subtle brushed titanium metal trims, concealed 3000K warm linear LED cove lighting, soft natural daylight through sheer curtains, ultra-sharp architectural digest quality, realistic global illumination.'
+  },
+  int_jp_muji: {
+    name: '日式無印 / 溫潤木質室內',
+    prompt:
+      'Photorealistic Japanese Muji-inspired interior photography. Warm natural white oak wood flooring and cabinetry, crisp matte off-white painted walls, tactile natural linen and cotton fabrics, bright soft diffused daylight streaming through windows, clean serene clutter-free spatial atmosphere.'
+  },
+  int_wabisabi: {
+    name: '侘寂風 Wabi-Sabi 室內',
+    prompt:
+      'Photorealistic Wabi-Sabi minimalist interior photography. Hand-troweled matte limewash / microcement textured walls and seamless floor, organic muted earthy beige and greige tones, natural raw wood accents, soft sculptural shadows from gentle indirect sunlight, calm poetic gallery-like ambiance.'
+  },
+  int_nordic: {
+    name: '現代北歐明亮室內',
+    prompt:
+      'Photorealistic modern Scandinavian interior photography. Bright airy natural daylight, light oak herringbone wood flooring, clean white and warm gray walls, cozy textured bouclé and wool soft furnishings, subtle indoor potted greenery, crisp editorial interior photography.'
+  },
+  int_neoclassic: {
+    name: '法式輕奢 / 新古典室內',
+    prompt:
+      'Photorealistic modern French neoclassical interior photography. Elegant refined wall paneling moldings in warm cream white, light marble and herringbone wood flooring, understated brushed brass accents, soft diffused daylight paired with warm ambient chandelier and cove lighting.'
+  },
+  int_commercial_cafe: {
+    name: '商空 / 咖啡廳氛圍',
+    prompt:
+      'Photorealistic boutique commercial cafe and retail interior photography. Terrazzo and warm timber counter surfaces, textured plaster walls, atmospheric warm 2700K-3000K track spotlights and pendant lighting creating rich focal pools of light, inviting hospitality ambiance.'
+  },
+  int_office_lobby: {
+    name: '現代辦公室 / 接待大廳',
+    prompt:
+      'Photorealistic contemporary corporate office and reception lobby interior photography. Clean architectural linear lighting, acoustic slatted wood panels, sleek clear glass partitions with dark aluminum frames, matte stone or seamless terrazzo floor, crisp balanced professional daylight.'
+  },
+  int_hand_sketch: {
+    name: '室內手繪概念透視',
+    prompt:
+      'Refined interior design hand-drawn perspective illustration with crisp fine-liner architectural ink lines, layered watercolor and Copic marker shading for warm wood grain, soft window light, and fabric textures, stylish interior design presentation rendering.'
+  },
   physical_scale_model: {
     name: '純白實體建築模型（微縮攝影）',
     prompt:
@@ -107,6 +152,7 @@ function parseDataUrl(dataUrl) {
 }
 
 function buildRenderPrompt({
+  domain,
   styleKey,
   customPrompt,
   hasRefImage,
@@ -117,15 +163,25 @@ function buildRenderPrompt({
   sourceDimensions
 }) {
   const preset = STYLE_PRESETS[styleKey] || STYLE_PRESETS.custom_only;
+  const isInterior = domain === 'interior';
 
-  const lockInstructions = {
-    strict:
-      'STRICT PIXEL-ALIGNED GEOMETRY LOCK: Preserve 100% of the exact camera angle, perspective vanishing points, lens focal length, composition, framing, building silhouette, floor count, wall edges, window/door openings, columns, railings, roof lines, and proportions from Image 1. Do NOT add, remove, resize, shift, or distort any architectural volume or structural boundary. Only replace raw clay/untextured surfaces with realistic materials, lighting, reflections, and subtle context consistent with the original geometry.',
-    balanced:
-      'HIGH GEOMETRY FIDELITY: Faithfully maintain the exact camera perspective, composition, framing, proportions, massing, floor heights, and opening placements from Image 1. Keep all primary architectural structure untouched while naturally enhancing fine architectural detailing (window mullions, material joints, realistic glass transparency/reflection, subtle surrounding sky, pavement, and understated vegetation).',
-    creative:
-      'GUIDED ARCHITECTURAL RENDERING: Keep the main architectural massing, camera angle, perspective, and overall proportions from Image 1 intact, while freely enriching surrounding environment, landscaping, lighting atmosphere, facade depth, and realistic architectural details.'
-  };
+  const lockInstructions = isInterior
+    ? {
+        strict:
+          'STRICT PIXEL-ALIGNED INTERIOR GEOMETRY LOCK: Preserve 100% of the exact camera angle, room perspective, ceiling height, ceiling coves, beams, columns, wall partitions, built-in cabinetry dimensions and door divisions, window/door openings, floor boundaries, and exact placement/proportions of all furniture from Image 1. Do NOT move, add, remove, resize, or alter any cabinets, walls, ceilings, or furniture layout.',
+        balanced:
+          'HIGH INTERIOR GEOMETRY FIDELITY: Faithfully maintain the exact room perspective, ceiling design, beams, cabinetry dimensions, opening positions, and furniture placement from Image 1 while naturally refining realistic material grain, upholstery folds, hardware details, subtle decor styling, and physically accurate lighting.',
+        creative:
+          'GUIDED INTERIOR VISUALIZATION: Keep the core room architecture, camera angle, perspective, and main furniture layout from Image 1 intact, while freely elevating soft furnishings, lighting layers, material richness, and curated interior styling.'
+      }
+    : {
+        strict:
+          'STRICT PIXEL-ALIGNED GEOMETRY LOCK: Preserve 100% of the exact camera angle, perspective vanishing points, lens focal length, composition, framing, building silhouette, floor count, wall edges, window/door openings, columns, railings, roof lines, and proportions from Image 1. Do NOT add, remove, resize, shift, or distort any architectural volume or structural boundary. Only replace raw clay/untextured surfaces with realistic materials, lighting, reflections, and subtle context consistent with the original geometry.',
+        balanced:
+          'HIGH GEOMETRY FIDELITY: Faithfully maintain the exact camera perspective, composition, framing, proportions, massing, floor heights, and opening placements from Image 1. Keep all primary architectural structure untouched while naturally enhancing fine architectural detailing (window mullions, material joints, realistic glass transparency/reflection, subtle surrounding sky, pavement, and understated vegetation).',
+        creative:
+          'GUIDED ARCHITECTURAL RENDERING: Keep the main architectural massing, camera angle, perspective, and overall proportions from Image 1 intact, while freely enriching surrounding environment, landscaping, lighting atmosphere, facade depth, and realistic architectural details.'
+      };
 
   const lockText = lockInstructions[geometryLock] || lockInstructions.strict;
   const sections = [];
@@ -399,6 +455,7 @@ const server = http.createServer(async (req, res) => {
 
       const model = (body.model || 'gemini-2.5-flash-image').trim();
       const promptText = buildRenderPrompt({
+        domain: body.domain || 'exterior',
         styleKey: body.styleKey,
         customPrompt: body.customPrompt,
         hasRefImage: Boolean(refImg),
